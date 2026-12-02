@@ -95,11 +95,11 @@ body::after {
 
 /* Prossimo aggiornamento di Minecraft. Marketing per lo sfondo. */
 body.coming-update::before {
-    background-color: #9e3e1177;
-    background-image: url('images/posts/Voidblock/7.3.0/je-26.1.2-26.3-7.3.2_rc1.png');
+    background-color: #dfe20877;
+    background-image: url('images/posts/Voidblock/7.3.0/je-26.1.2-26.3-7.3.3_stable.png');
     background-image: image-set(
-        url('images/posts/Voidblock/7.3.0/je-26.1.2-26.3-7.3.2_rc1.webp') type('image/webp'),
-        url('images/posts/Voidblock/7.3.0/je-26.1.2-26.3-7.3.2_rc1.png') type('image/png')
+        url('images/posts/Voidblock/7.3.0/je-26.1.2-26.3-7.3.3_stable.webp') type('image/webp'),
+        url('images/posts/Voidblock/7.3.0/je-26.1.2-26.3-7.3.3_stable.png') type('image/png')
     );
 }
 
@@ -357,19 +357,12 @@ body.mc-birthday::before {
     );
 }
 
-body.mc-birthday header h1 {
-    position: relative;
-    padding-left: 5rem;
-}
-
-body.mc-birthday header h1::before {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 0;
-    transform: translateY(-50%);
+body.mc-birthday header .mc-birthday-subtitle {
+    display: block;
     width: 4rem;
     height: 4rem;
+    margin: 0.4rem auto 0;
+    text-decoration: none;
     background-image: url('images/background/holiday/mc-birthday/CreeperArtwork.png');
     background-image: image-set(
         url('images/background/holiday/mc-birthday/CreeperArtwork.webp') type('image/webp'),
@@ -378,16 +371,423 @@ body.mc-birthday header h1::before {
     background-size: contain;
     background-position: center;
     background-repeat: no-repeat;
+    transition: filter 180ms ease, transform 180ms ease;
+}
+
+body.mc-birthday header .mc-birthday-subtitle:hover,
+body.mc-birthday header .mc-birthday-subtitle:focus-visible {
+    filter: drop-shadow(0 0 8px #75f08c) drop-shadow(0 0 14px #39d353);
+    transform: scale(1.08);
+}
+
+/* HALLOWEEN */
+
+body.halloween::before {
+    background-color: #24101a70;
+    background-image: url('images/background/holiday/halloween/horror_bed.png');
+    background-image: image-set(
+        url('images/background/holiday/halloween/horror_bed.webp') type('image/webp'),
+        url('images/background/holiday/halloween/horror_bed.png') type('image/png')
+    );
+    filter: blur(2px) brightness(0.65);
+}
+
+body.halloween header {
+    background-color: #21121a;
+    border-bottom-color: #d56a1f;
+}
+
+body.halloween header h1 {
+    color: #ff9d43;
+    text-shadow: 3px 3px #1d0a06;
+}
+
+body.halloween header .halloween-pumpkin {
+    display: block;
+    width: 4rem;
+    height: 4rem;
+    margin: 0.4rem auto 0;
+    image-rendering: pixelated;
+    background-image: url('images/icons/halloween/carved-pumpkin_icon.png');
+    background-size: 64px 64px;
+    background-position: center;
+    background-repeat: no-repeat;
+    filter: drop-shadow(3px 3px 0 #1d0a06);
+}
+
+body.halloween {
+    --halloween-ink: #e8dfeb;
+    --halloween-muted: #b6a8bb;
+    --halloween-night: #100d16;
+    --halloween-block: #302238;
+    --halloween-block-top: #49304d;
+    --halloween-border: #69456e;
+    --halloween-orange: #ff9c3d;
+    --halloween-green: #9bd66b;
+    --halloween-shadow: #09070c;
+    color: var(--halloween-ink);
+    background-color: var(--halloween-night);
+}
+
+body.halloween::before {
+    background-color: rgba(25, 12, 31, 0.72);
+    background-blend-mode: multiply;
+    filter: blur(2px) brightness(0.58) saturate(0.8);
+}
+
+body.halloween::after {
+    background:
+        radial-gradient(ellipse at 12% 18%, rgba(255, 126, 35, 0.14), transparent 25%),
+        radial-gradient(ellipse at 86% 38%, rgba(128, 69, 150, 0.16), transparent 28%),
+        radial-gradient(ellipse at 52% 92%, rgba(95, 143, 57, 0.1), transparent 30%),
+        radial-gradient(circle at center, transparent 35%, rgba(4, 3, 7, 0.72) 100%);
+}
+
+body.halloween header {
+    background: linear-gradient(180deg, #281b2d 0%, #17111b 100%);
+    border-bottom: 4px solid var(--halloween-orange);
+    box-shadow: 0 5px 0 var(--halloween-shadow);
+}
+
+body.halloween header h1 {
+    color: #ffd08a;
+    text-shadow: 3px 3px 0 #382012, 5px 5px 0 var(--halloween-shadow);
+}
+
+body.halloween header h1:hover {
+    color: #fff0cf;
+}
+
+body.halloween nav a,
+body.halloween .home-button,
+body.halloween .error-button {
+    background: linear-gradient(180deg, var(--halloween-block-top), var(--halloween-block));
+    color: var(--halloween-ink);
+    box-shadow: 3px 3px 0 var(--halloween-shadow);
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+body.halloween nav a:hover,
+body.halloween .home-button:hover,
+body.halloween .error-button:hover {
+    background: linear-gradient(180deg, #65405f, #38283e);
+    box-shadow: 3px 3px 0 var(--halloween-shadow), 0 0 14px rgba(255, 156, 61, 0.22);
+}
+
+body.halloween header .halloween-pumpkin {
+    filter: drop-shadow(3px 3px 0 var(--halloween-shadow)) drop-shadow(0 0 8px rgba(255, 140, 45, 0.4));
+}
+
+body.halloween .hero,
+body.halloween .features,
+body.halloween .changelog,
+body.halloween .changelog-list,
+body.halloween .sidebar {
+    background-color: rgba(20, 15, 25, 0.96);
+    color: var(--halloween-ink);
+    border: 2px solid var(--halloween-border);
+    box-shadow: 5px 5px 0 var(--halloween-shadow);
+}
+
+body.halloween .hero h2,
+body.halloween .changelog-list > h2,
+body.halloween .sidebar h1,
+body.halloween .sidebar h2,
+body.halloween .changelog h1,
+body.halloween .changelog h2,
+body.halloween .changelog h3,
+body.halloween .footer-content h3,
+body.halloween .post-title {
+    color: #ffd08a;
+    text-shadow: 2px 2px 0 var(--halloween-shadow);
+}
+
+body.halloween .hero p,
+body.halloween .changelog p,
+body.halloween .footer-content p,
+body.halloween .featured-post-description {
+    color: var(--halloween-ink);
+}
+
+body.halloween .featured-post-card {
+    background: linear-gradient(145deg, rgba(47, 31, 50, 0.98), rgba(17, 13, 22, 0.98));
+    color: var(--halloween-ink);
+    border: 2px solid var(--halloween-border);
+    box-shadow: 5px 5px 0 var(--halloween-shadow);
+}
+
+body.halloween .featured-post-card:hover {
+    border-color: var(--halloween-orange);
+    box-shadow: 5px 5px 0 var(--halloween-shadow), 0 0 20px rgba(255, 156, 61, 0.18);
+}
+
+body.halloween .featured-post-image {
+    border-color: var(--halloween-border);
+}
+
+body.halloween .featured-post-info h3 {
+    color: #ffd08a;
+}
+
+body.halloween .featured-post-date,
+body.halloween .featured-post-cta,
+body.halloween .maintenance-header {
+    color: #c9a9d2;
+}
+
+body.halloween .featured-badge {
+    background: #422b48;
+    color: #ffd08a;
+}
+
+body.halloween .changelog-card,
+body.halloween .calendar-month li,
+body.halloween .project-links a,
+body.halloween .maintenance-item {
+    background: linear-gradient(180deg, #302238, #211827);
+    color: var(--halloween-ink);
+}
+
+body.halloween .changelog-card:hover,
+body.halloween .calendar-month li:hover,
+body.halloween .project-links a:hover {
+    background: linear-gradient(180deg, #49304d, #302238);
+    border-color: var(--halloween-orange);
+}
+
+body.halloween .changelog-card h3,
+body.halloween .calendar-month a {
+    color: #ffd08a;
+}
+
+body.halloween .changelog-card p,
+body.halloween .calendar-month .date,
+body.halloween .maintenance-item .date {
+    color: var(--halloween-muted);
+}
+
+body.halloween .changelog-image {
+    background-color: var(--halloween-night);
+}
+
+body.halloween .tag-filter {
+    background: var(--halloween-block);
+    color: var(--halloween-ink);
+}
+
+body.halloween .tag-filter:hover,
+body.halloween .tag-filter.active {
+    background: #5a3b4b;
+    color: #fff0cf;
+    box-shadow: 2px 2px 0 var(--halloween-shadow);
+}
+
+body.halloween .tag.lts,
+body.halloween .tag.maintenance {
+    background: #59451f;
+}
+
+body.halloween .tag.stable {
+    background: #31502d;
+}
+
+body.halloween .tag.release-candidate,
+body.halloween .tag.website {
+    background: #50335b;
+}
+
+body.halloween .tag.pre-release,
+body.halloween .tag.more-tags {
+    background: #433746;
+}
+
+body.halloween .tag.building {
+    background: #733424;
+}
+
+body.halloween .tag.drafts {
+    background: #211b25;
+}
+
+body.halloween .tag.minecraft-news {
+    background: #324a30;
+}
+
+body.halloween #search-changelog,
+body.halloween input,
+body.halloween select,
+body.halloween textarea {
+    background-color: #17111b;
+    color: var(--halloween-ink);
+}
+
+body.halloween #search-changelog::placeholder,
+body.halloween input::placeholder,
+body.halloween textarea::placeholder {
+    color: #a895ad;
+}
+
+body.halloween .changelog a,
+body.halloween .footer-content a {
+    color: #ffb45c;
+}
+
+body.halloween .changelog a:hover,
+body.halloween .footer-content a:hover {
+    color: #c4f28f;
+}
+
+body.halloween .changelog blockquote,
+body.halloween .changelog pre,
+body.halloween .changelog code,
+body.halloween .changelog tt {
+    background-color: #130f18;
+    border-color: var(--halloween-border);
+}
+
+body.halloween .changelog th,
+body.halloween .changelog td {
+    border-color: var(--halloween-border);
+}
+
+body.halloween .changelog th {
+    background-color: var(--halloween-block);
+}
+
+body.halloween .changelog ul li:before {
+    color: var(--halloween-green);
+    text-shadow: 0 0 6px rgba(155, 214, 107, 0.45);
+}
+
+body.halloween .sidebar h1,
+body.halloween .sidebar h2,
+body.halloween .calendar-year .year-title,
+body.halloween .calendar-month .month-title {
+    border-color: var(--halloween-border);
+}
+
+body.halloween .sidebar {
+    scrollbar-color: var(--halloween-border) var(--halloween-night);
+}
+
+body.halloween .sidebar::-webkit-scrollbar-track {
+    background: var(--halloween-night);
+}
+
+body.halloween .sidebar::-webkit-scrollbar-thumb {
+    background-color: var(--halloween-border);
+    border-color: var(--halloween-night);
+}
+
+body.halloween .discord-section {
+    background: linear-gradient(145deg, rgba(50, 31, 53, 0.94), rgba(17, 13, 22, 0.97));
+}
+
+body.halloween .discord-button {
+    background: linear-gradient(180deg, #62405b, #38283e);
+    color: #fff0cf;
+    box-shadow: 3px 3px 0 var(--halloween-shadow);
+}
+
+body.halloween .discord-button:hover {
+    background: linear-gradient(180deg, #785044, #503326);
+}
+
+body.halloween #scroll-arrow {
+    background: rgba(40, 27, 45, 0.7);
+    color: #ffd08ad0;
+    border: 2px solid var(--halloween-border);
+    box-shadow: 3px 3px 0 var(--halloween-shadow);
+}
+
+body.halloween #scroll-arrow:hover {
+    background: #49304d;
+    border-color: var(--halloween-orange);
+}
+
+body.halloween :focus-visible {
+    outline: 3px solid var(--halloween-green);
+    outline-offset: 3px;
+}
+
+body.halloween .hero,
+body.halloween .features,
+body.halloween .changelog,
+body.halloween .changelog-list,
+body.halloween .sidebar,
+body.halloween .post-thumbnail {
+    border-radius: 8px;
+}
+
+body.halloween nav a,
+body.halloween .home-button,
+body.halloween .error-button,
+body.halloween #search-changelog,
+body.halloween input,
+body.halloween select,
+body.halloween textarea,
+body.halloween .project-links a,
+body.halloween .calendar-month li,
+body.halloween .maintenance-item,
+body.halloween .changelog-image,
+body.halloween .changelog img,
+body.halloween .changelog blockquote {
+    border-radius: 4px;
+}
+
+body.halloween .changelog-card {
+    border-radius: 6px;
+}
+
+body.halloween .featured-post-card {
+    border-radius: 12px;
+}
+
+body.halloween .featured-post-image {
+    border-radius: 10px;
+}
+
+body.halloween .featured-badge {
+    border-radius: 999px;
+}
+
+body.halloween .tag {
+    border-radius: 12px;
+}
+
+body.halloween .tag-filter {
+    border-radius: 20px;
+}
+
+body.halloween .discord-button,
+body.halloween .sidebar::-webkit-scrollbar-thumb {
+    border-radius: 8px;
+}
+
+body.halloween #scroll-arrow {
+    border-radius: 10px;
 }
 
 /*CHRISTMAS*/
 
+body.christmas {
+    --christmas-ice: #858de0;
+    --christmas-snow: #d9dcff;
+    --christmas-deep: #080913;
+    --christmas-panel: #11142e;
+    --christmas-panel-raised: #20265a;
+    --christmas-block: #303a86;
+    --christmas-block-dark: #151a49;
+    --christmas-accent: #737dc4;
+    --christmas-shadow: #03040a;
+}
+
 body.christmas::before {
-    background-color: #0b253a30;
-    background-image: url('images/background/holiday/christmas/draft.png');
+    background-color: rgba(9, 10, 35, 0.3);
+    background-image: url('images/background/holiday/christmas/merry_christmas.png');
     background-image: image-set(
-        url('images/background/holiday/christmas/draft.webp') type('image/webp'),
-        url('images/background/holiday/christmas/draft.png') type('image/png')
+        url('images/background/holiday/christmas/merry_christmas.webp') type('image/webp'),
+        url('images/background/holiday/christmas/merry_christmas.png') type('image/png')
     );
     background-blend-mode: normal, screen, screen;
     filter: blur(2px) brightness(1.05);
@@ -395,30 +795,63 @@ body.christmas::before {
 
 body.christmas::after {
     background:
-        radial-gradient(circle at 25% 15%, rgba(255, 255, 255, 0.18) 0%, transparent 22%),
-        radial-gradient(circle at 70% 25%, rgba(0, 255, 115, 0.12) 0%, transparent 18%),
-        radial-gradient(circle at 45% 75%, rgba(255, 255, 255, 0.08) 0%, transparent 30%),
+        radial-gradient(ellipse at 24% 14%, rgba(70, 81, 172, 0.2) 0%, transparent 22%),
+        radial-gradient(ellipse at 76% 24%, rgba(48, 58, 134, 0.2) 0%, transparent 20%),
+        radial-gradient(ellipse at 46% 78%, rgba(217, 220, 255, 0.1) 0%, transparent 30%),
         radial-gradient(circle at center, transparent 45%, rgba(0, 0, 0, 0.38) 100%);
 }
 
 body.christmas header {
-    background-color: #0a1f3c;
-    border-color: #00bfff;
+    background-color: var(--christmas-block-dark);
+    border-color: var(--christmas-ice);
+    box-shadow: 4px 4px 0 var(--christmas-shadow);
 }
 
 body.christmas #scroll-arrow {
-    background: #0d51b1;
+    background: rgba(48, 58, 134, 0.7);
+    color: rgb(201, 204, 235);
+    border: 2px solid rgb(78, 83, 134);
 }
 
 body.christmas header h1 {
-    color: #e6f7ff;
-    text-shadow: 0 0 18px rgba(0, 191, 255, 0.75);
+    color: var(--christmas-snow);
+    text-shadow: 3px 3px 0 var(--christmas-shadow);
+}
+
+body.christmas header h1 .christmas-title-red {
+    color: #ed6874;
+}
+
+body.christmas header h1 .christmas-title-green {
+    color: #77d18a;
+}
+
+body.christmas .christmas-snowman {
+    display: block;
+    width: 30px;
+    height: 36px;
+    margin: 0.4rem auto 0.25rem;
+    background:
+        linear-gradient(var(--christmas-shadow) 0 0) 9px 0 / 12px 3px no-repeat,
+        linear-gradient(var(--christmas-shadow) 0 0) 6px 3px / 18px 3px no-repeat,
+        linear-gradient(var(--christmas-shadow) 0 0) 12px 9px / 3px 3px no-repeat,
+        linear-gradient(var(--christmas-shadow) 0 0) 18px 9px / 3px 3px no-repeat,
+        linear-gradient(#dc9a52 0 0) 18px 12px / 6px 3px no-repeat,
+        linear-gradient(var(--christmas-shadow) 0 0) 15px 21px / 3px 3px no-repeat,
+        linear-gradient(var(--christmas-shadow) 0 0) 15px 27px / 3px 3px no-repeat,
+        linear-gradient(#79573a 0 0) 0 21px / 6px 3px no-repeat,
+        linear-gradient(#79573a 0 0) 24px 21px / 6px 3px no-repeat,
+        linear-gradient(var(--christmas-snow) 0 0) 9px 6px / 12px 12px no-repeat,
+        linear-gradient(var(--christmas-snow) 0 0) 6px 15px / 18px 12px no-repeat,
+        linear-gradient(var(--christmas-snow) 0 0) 3px 24px / 24px 12px no-repeat;
+    filter: drop-shadow(3px 3px 0 var(--christmas-shadow));
 }
 
 body.christmas nav a {
-    background: linear-gradient(135deg, #0066ff 0%, #00bfff 100%);
+    background: linear-gradient(180deg, var(--christmas-block) 0%, var(--christmas-block-dark) 100%);
     color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    border: 2px solid var(--christmas-ice);
+    box-shadow: 3px 3px 0 var(--christmas-shadow);
     position: relative;
     overflow: hidden;
 }
@@ -429,29 +862,31 @@ body.christmas nav a::before {
     top: 0;
     left: 0;
     right: 0;
-    height: 50%;
-    background: linear-gradient(180deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.822) 100%);
+    height: 16%;
+    background: linear-gradient(180deg, var(--christmas-snow) 0%, #a5afea 100%);
     clip-path: polygon(
-        0% 50%,
-        5% 55%, 10% 52%, 15% 58%, 20% 53%, 25% 60%, 
-        30% 55%, 35% 62%, 40% 56%, 45% 65%, 50% 58%,
-        55% 65%, 60% 56%, 65% 62%, 70% 55%, 75% 60%,
-        80% 53%, 85% 58%, 90% 52%, 95% 55%, 100% 50%,
-        100% 0%, 0% 0%
+        0% 0%, 100% 0%, 100% 55%,
+        85% 55%, 85% 63%,
+        70% 63%, 70% 55%,
+        55% 55%, 55% 62%,
+        40% 62%, 40% 55%,
+        25% 55%, 25% 63%,
+        10% 63%, 10% 55%,
+        0% 55%
     );
     pointer-events: none;
     z-index: 1;
 }
 
 body.christmas nav a:hover {
-    background: linear-gradient(135deg, #0052cc 0%, #0099ff 100%);
-    border-color: rgba(255, 255, 255, 0.5);
+    background: linear-gradient(180deg, #4652a4 0%, #29316f 100%);
+    border-color: var(--christmas-snow);
 }
 
 body.christmas .hero {
-    background-color: rgba(10, 31, 60, 0.95);
-    border-color: #00bfff;
-    box-shadow: 0 0 40px rgba(0, 191, 255, 0.15);
+    background-color: rgba(8, 9, 26, 0.96);
+    border-color: var(--christmas-ice);
+    box-shadow: 5px 5px 0 var(--christmas-shadow);
     position: relative;
     overflow: hidden;
 }
@@ -462,46 +897,31 @@ body.christmas .hero::before {
     top: 0;
     left: 0;
     right: 0;
-    height: 35%;
-    background: linear-gradient(180deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.822) 100%);
+    height: 30%;
+    background: linear-gradient(180deg, var(--christmas-snow) 0%, #a5afea 100%);
     clip-path: polygon(
-        0% 50%,
-        5% 55%, 10% 52%, 15% 58%, 20% 53%, 25% 60%, 
-        30% 55%, 35% 62%, 40% 56%, 45% 65%, 50% 58%,
-        55% 65%, 60% 56%, 65% 62%, 70% 55%, 75% 60%,
-        80% 53%, 85% 58%, 90% 52%, 95% 55%, 100% 50%,
-        100% 0%, 0% 0%
+        0% 0%, 100% 0%, 100% 56%,
+        90% 56%, 90% 72%,
+        80% 72%, 80% 52%,
+        70% 52%, 70% 66%,
+        60% 66%, 60% 48%,
+        50% 48%, 50% 64%,
+        40% 64%, 40% 52%,
+        30% 52%, 30% 72%,
+        20% 72%, 20% 54%,
+        10% 54%, 10% 66%,
+        0% 66%
     );
     pointer-events: none;
     z-index: 1;
 }
 
 body.christmas .tag-filter {
-    background: linear-gradient(135deg, rgba(0, 102, 255, 0.4) 0%, rgba(0, 191, 255, 0.3) 100%);
+    background: linear-gradient(180deg, rgba(42, 136, 75, 0.96) 0%, rgba(24, 82, 47, 0.98) 100%);
     color: #ffffff;
-    border: 1px solid rgba(0, 191, 255, 0.5);
+    border: 2px solid rgba(119, 209, 138, 0.85);
     position: relative;
     overflow: hidden;
-}
-
-body.christmas .tag-filter::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 50%;
-    background: linear-gradient(180deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.822) 100%);
-    clip-path: polygon(
-        0% 50%,
-        5% 55%, 10% 52%, 15% 58%, 20% 53%, 25% 60%, 
-        30% 55%, 35% 62%, 40% 56%, 45% 65%, 50% 58%,
-        55% 65%, 60% 56%, 65% 62%, 70% 55%, 75% 60%,
-        80% 53%, 85% 58%, 90% 52%, 95% 55%, 100% 50%,
-        100% 0%, 0% 0%
-    );
-    pointer-events: none;
-    z-index: 1;
 }
 
 body.christmas .tag-filter::after {
@@ -513,32 +933,35 @@ body.christmas .tag-filter::after {
 }
 
 body.christmas .tag-filter:hover {
-    background: linear-gradient(135deg, #0052cc 0%, #0099ff 100%);
-    border-color: rgba(255, 255, 255, 0.7);
+    background: linear-gradient(180deg, rgba(57, 158, 88, 1) 0%, rgba(35, 112, 62, 1) 100%);
+    border-color: rgba(144, 230, 160, 1);
 }
 
 body.christmas .tag-filter.active {
-    background: linear-gradient(135deg, #0066ff 0%, #00bfff 100%);
-    color: #ffffff;
-    box-shadow: 0 0 0 2px rgba(0, 191, 255, 0.5);
+    background: linear-gradient(180deg, rgba(191, 55, 67, 1) 0%, rgba(128, 31, 44, 1) 100%);
+    color: var(--christmas-snow);
+    border-color: rgba(239, 120, 128, 1);
+    box-shadow: 3px 3px 0 var(--christmas-shadow);
 }
 
 body.christmas .changelog-list {
-    background-color: #0a1f3c;
-    border-color: #00bfff;
+    background-color: var(--christmas-deep);
+    border-color: var(--christmas-ice);
+    box-shadow: 4px 4px 0 var(--christmas-shadow);
     position: relative;
     overflow: hidden;
 }
 
 body.christmas input#search-changelog {
-    background-color: #133e7a;
-    border-color: #00bfff;
-    color: #ffffff;
+    background-color: var(--christmas-panel);
+    border-color: var(--christmas-ice);
+    color: var(--christmas-snow);
 }
 
 body.christmas .sidebar {
-    background-color: #0a1f3c;
-    border-color: #00bfff;
+    background-color: var(--christmas-block-dark);
+    border-color: var(--christmas-ice);
+    box-shadow: 4px 4px 0 var(--christmas-shadow);
 }
 
 body.christmas .sidebar::before {
@@ -547,32 +970,71 @@ body.christmas .sidebar::before {
     top: 0;
     left: 0;
     right: 0;
-    height: 2%;
-    background: linear-gradient(180deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.822) 100%);
+    height: 12px;
+    background: linear-gradient(180deg, var(--christmas-snow) 0%, #a5afea 100%);
     clip-path: polygon(
-        0% 50%,
-        5% 55%, 10% 52%, 15% 58%, 20% 53%, 25% 60%, 
-        30% 55%, 35% 62%, 40% 56%, 45% 65%, 50% 58%,
-        55% 65%, 60% 56%, 65% 62%, 70% 55%, 75% 60%,
-        80% 53%, 85% 58%, 90% 52%, 95% 55%, 100% 50%,
-        100% 0%, 0% 0%
+        0% 0%, 100% 0%, 100% 56%,
+        90% 56%, 90% 78%,
+        78% 78%, 78% 48%,
+        66% 48%, 66% 68%,
+        52% 68%, 52% 44%,
+        38% 44%, 38% 76%,
+        24% 76%, 24% 52%,
+        12% 52%, 12% 70%,
+        0% 70%
     );
     pointer-events: none;
     z-index: 1;
 }
 
 body.christmas .discord-section {
-    background: linear-gradient(135deg, rgba(0, 102, 255, 0.4) 0%, rgba(0, 191, 255, 0.10) 100%);
-    color: #ffffff;
-    border: 1px solid rgba(0, 191, 255, 0.5);
+    background: linear-gradient(180deg, rgba(48, 58, 134, 0.7) 0%, rgba(8, 9, 26, 0.94) 100%);
+    color: var(--christmas-snow);
+    border: 2px solid var(--christmas-block);
+    border-left: 5px solid var(--christmas-accent);
     position: relative;
     overflow: hidden;
 }
 
+body.christmas .featured-post-card {
+    background: linear-gradient(180deg, rgba(48, 58, 134, 0.96) 0%, rgba(8, 9, 26, 0.98) 100%);
+    border: 2px solid var(--christmas-ice);
+    box-shadow: 5px 5px 0 var(--christmas-shadow);
+}
+
+body.christmas .featured-post-card:hover {
+    border-color: var(--christmas-snow);
+    box-shadow: 6px 6px 0 var(--christmas-shadow);
+}
+
+body.christmas .featured-badge {
+    background: var(--christmas-block-dark);
+    border: 1px solid var(--christmas-accent);
+    color: var(--christmas-snow);
+}
+
+body.christmas .featured-post-image {
+    border: 2px solid var(--christmas-accent);
+}
+
+body.christmas .featured-post-info h3 {
+    color: var(--christmas-snow);
+}
+
+body.christmas .featured-post-date,
+body.christmas .featured-post-cta {
+    color: var(--christmas-ice);
+}
+
+body.christmas .featured-post-description {
+    color: var(--christmas-snow);
+}
+
 body.christmas .project-links a {
-    background: linear-gradient(135deg, rgba(0, 102, 255, 0.4) 0%, rgba(0, 191, 255, 0.3) 100%);
+    background: linear-gradient(180deg, rgba(48, 58, 134, 0.82) 0%, rgba(21, 26, 73, 0.92) 100%);
     color: #ffffff;
-    border: 1px solid rgba(0, 191, 255, 0.5);
+    border: 2px solid rgba(133, 141, 224, 0.72);
+    box-shadow: 3px 3px 0 var(--christmas-shadow);
     position: relative;
     overflow: hidden;
 }
@@ -583,39 +1045,38 @@ body.christmas .project-links a::before {
     top: 0;
     left: 0;
     right: 0;
-    height: 50%;
-    background: linear-gradient(180deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.822) 100%);
+    height: 16%;
+    background: linear-gradient(180deg, var(--christmas-snow) 0%, #a5afea 100%);
     clip-path: polygon(
-        0% 50%,
-        5% 55%, 10% 52%, 15% 58%, 20% 53%, 25% 60%, 
-        30% 55%, 35% 62%, 40% 56%, 45% 65%, 50% 58%,
-        55% 65%, 60% 56%, 65% 62%, 70% 55%, 75% 60%,
-        80% 53%, 85% 58%, 90% 52%, 95% 55%, 100% 50%,
-        100% 0%, 0% 0%
+        0% 0%, 100% 0%, 100% 55%,
+        85% 55%, 85% 63%,
+        70% 63%, 70% 55%,
+        55% 55%, 55% 62%,
+        40% 62%, 40% 55%,
+        25% 55%, 25% 63%,
+        10% 63%, 10% 55%,
+        0% 55%
     );
     pointer-events: none;
     z-index: 1;
 }
 
-
-
 body.christmas .changelog-card {
-    background-color: #125083;
+    background-color: var(--christmas-panel-raised);
 }
 
-
 body.christmas .changelog {
-    background-color: #0a1f3c;
-    border-color: #00bfff;
+    background-color: var(--christmas-deep);
+    border-color: var(--christmas-ice);
 }
 
 body.christmas .project-links a:hover {
-    background: linear-gradient(135deg, #0052cc 0%, #0099ff 100%);
-    border-color: rgba(255, 255, 255, 0.7);
+    background: linear-gradient(180deg, #4652a4 0%, #29316f 100%);
+    border-color: var(--christmas-snow);
 }
 
 body.christmas .social-icon img {
-    filter: saturate(1.2) brightness(1.15);
+    filter: saturate(0.9) brightness(1.2);
 }
 
 body.christmas .calendar-month li {
@@ -629,37 +1090,165 @@ body.christmas .calendar-month li::before {
     top: 0;
     left: 0;
     right: 0;
-    height: 15%;
-    background: linear-gradient(180deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.822) 100%);
+    height: 18%;
+    background: linear-gradient(180deg, var(--christmas-snow) 0%, #a5afea 100%);
     clip-path: polygon(
-        0% 50%,
-        5% 55%, 10% 52%, 15% 58%, 20% 53%, 25% 60%, 
-        30% 55%, 35% 62%, 40% 56%, 45% 65%, 50% 58%,
-        55% 65%, 60% 56%, 65% 62%, 70% 55%, 75% 60%,
-        80% 53%, 85% 58%, 90% 52%, 95% 55%, 100% 50%,
-        100% 0%, 0% 0%
+        0% 0%, 100% 0%, 100% 56%,
+        90% 56%, 90% 72%,
+        80% 72%, 80% 52%,
+        70% 52%, 70% 66%,
+        60% 66%, 60% 48%,
+        50% 48%, 50% 64%,
+        40% 64%, 40% 52%,
+        30% 52%, 30% 72%,
+        20% 72%, 20% 54%,
+        10% 54%, 10% 66%,
+        0% 66%
     );
     pointer-events: none;
     z-index: 1;
+}
+
+body.christmas .christmas-icicles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: clamp(34px, 6vh, 52px);
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 9998;
+}
+
+body.christmas .christmas-icicle {
+    position: absolute;
+    top: 0;
+    width: var(--icicle-width);
+    height: var(--icicle-height);
+    background: linear-gradient(90deg, rgba(103, 158, 205, 0.72), rgba(226, 246, 255, 0.96) 46%, rgba(120, 183, 224, 0.76));
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 75% 45%, 75% 72%, 60% 72%, 60% 100%, 40% 100%, 40% 72%, 25% 72%, 25% 45%, 0 45%);
+    filter: drop-shadow(1px 1px 0 rgba(133, 195, 235, 0.7));
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+    animation: christmas-icicle-grow 1.2s cubic-bezier(0.18, 0.68, 0.25, 1) var(--icicle-delay) both;
+}
+
+@keyframes christmas-icicle-grow {
+    0% {
+        transform: scaleY(0);
+        opacity: 0;
+    }
+    55% {
+        opacity: 0.95;
+    }
+    100% {
+        transform: scaleY(1);
+        opacity: 0.92;
+    }
 }
 
 body.christmas .christmas-snow {
     position: fixed;
     inset: 0;
     pointer-events: none;
-    z-index: 9998;
+    z-index: 9999;
     overflow: hidden;
 }
 
 body.christmas .christmas-snowflake {
     position: absolute;
     top: -10px;
-    background: #ffffff;
-    border-radius: 50%;
-    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.9));
+    min-width: 14px;
+    min-height: 14px;
+    background: transparent;
     animation-name: christmas-snow-fall;
     animation-timing-function: linear;
     animation-iteration-count: infinite;
+}
+
+body.christmas .christmas-snowflake::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2px;
+    height: 2px;
+    background: var(--christmas-snow);
+    box-shadow:
+        0 -6px 0 var(--christmas-snow),
+        0 -4px 0 var(--christmas-snow),
+        0 -2px 0 var(--christmas-snow),
+        0 2px 0 var(--christmas-snow),
+        0 4px 0 var(--christmas-snow),
+        0 6px 0 var(--christmas-snow),
+        -6px 0 0 var(--christmas-snow),
+        -4px 0 0 var(--christmas-snow),
+        -2px 0 0 var(--christmas-snow),
+        2px 0 0 var(--christmas-snow),
+        4px 0 0 var(--christmas-snow),
+        6px 0 0 var(--christmas-snow),
+        -2px -2px 0 var(--christmas-snow),
+        -4px -4px 0 var(--christmas-snow),
+        2px -2px 0 var(--christmas-snow),
+        4px -4px 0 var(--christmas-snow),
+        -2px 2px 0 var(--christmas-snow),
+        -4px 4px 0 var(--christmas-snow),
+        2px 2px 0 var(--christmas-snow),
+        4px 4px 0 var(--christmas-snow);
+    filter: drop-shadow(2px 2px 0 rgba(133, 141, 224, 0.55));
+    transform: translate(-50%, -50%);
+}
+
+body.christmas .christmas-snowflake:nth-child(4n + 1)::before {
+    box-shadow:
+        0 -4px 0 var(--christmas-snow),
+        0 -2px 0 var(--christmas-snow),
+        0 2px 0 var(--christmas-snow),
+        0 4px 0 var(--christmas-snow),
+        -4px 0 0 var(--christmas-snow),
+        -2px 0 0 var(--christmas-snow),
+        2px 0 0 var(--christmas-snow),
+        4px 0 0 var(--christmas-snow),
+        -2px -2px 0 var(--christmas-snow),
+        2px -2px 0 var(--christmas-snow),
+        -2px 2px 0 var(--christmas-snow),
+        2px 2px 0 var(--christmas-snow);
+}
+
+body.christmas .christmas-snowflake:nth-child(4n + 2)::before {
+    box-shadow:
+        0 -4px 0 var(--christmas-snow),
+        -2px -2px 0 var(--christmas-snow),
+        0 -2px 0 var(--christmas-snow),
+        2px -2px 0 var(--christmas-snow),
+        -4px 0 0 var(--christmas-snow),
+        -2px 0 0 var(--christmas-snow),
+        2px 0 0 var(--christmas-snow),
+        4px 0 0 var(--christmas-snow),
+        -2px 2px 0 var(--christmas-snow),
+        0 2px 0 var(--christmas-snow),
+        2px 2px 0 var(--christmas-snow),
+        0 4px 0 var(--christmas-snow);
+}
+
+body.christmas .christmas-snowflake:nth-child(4n + 3)::before {
+    box-shadow:
+        0 -4px 0 var(--christmas-snow),
+        0 -2px 0 var(--christmas-snow),
+        -2px 0 0 var(--christmas-snow),
+        2px 0 0 var(--christmas-snow),
+        4px 0 0 var(--christmas-snow),
+        0 2px 0 var(--christmas-snow),
+        -2px 4px 0 var(--christmas-snow),
+        0 4px 0 var(--christmas-snow);
+}
+
+body.christmas .christmas-snowflake:nth-child(7n)::before {
+    width: 4px;
+    height: 4px;
+    box-shadow: none;
+    filter: drop-shadow(1px 1px 0 rgba(142, 219, 255, 0.55));
 }
 
 @keyframes christmas-snow-fall {
@@ -703,6 +1292,34 @@ body.april-fools header {
 body.april-fools header h1 {
     color: #fff5a8;
     text-shadow: 0 0 18px #ffb700;
+}
+
+body.april-fools header .april-fools-luck-block {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    margin: 0.6rem auto 0.8rem;
+    background-image: url('images/icons/april_fools/luck-block.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 4rem 4rem;
+    box-shadow: 4px 4px 0 #3b005e;
+    cursor: pointer;
+    image-rendering: pixelated;
+    text-decoration: none;
+    transition: filter 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+body.april-fools header .april-fools-luck-block:hover,
+body.april-fools header .april-fools-luck-block:focus-visible {
+    filter: brightness(1.18) drop-shadow(0 0 8px #fff34f) drop-shadow(0 0 16px #ff4081);
+    transform: translateY(-2px) scale(1.08);
+}
+
+body.april-fools header .april-fools-luck-block:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 4px;
 }
 
 body.april-fools nav a {
@@ -906,7 +1523,7 @@ body.voidblock-birthday .voidblock-birthday-confetti span {
 }
 
 body.april-fools .april-fools-confetti span {
-    animation: confetti-fall 2.5s ease-out forwards;
+    animation: confetti-fall 5s ease-in infinite;
 }
 
 /* Animazione condivisa per la caduta dei coriandoli. */
@@ -1100,10 +1717,20 @@ body.voidblock-birthday .voidblock-birthday-confetti span {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    body.april-fools header .april-fools-luck-block {
+        transition: none;
+    }
+
+    body.april-fools header .april-fools-luck-block:hover,
+    body.april-fools header .april-fools-luck-block:focus-visible {
+        transform: none;
+    }
+
     body.voidblock-birthday header h1 {
         animation: none;
     }
 
+    body.april-fools .april-fools-confetti,
     body.voidblock-birthday .voidblock-birthday-confetti {
         display: none;
     }
