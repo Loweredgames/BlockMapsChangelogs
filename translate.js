@@ -20,7 +20,7 @@
  * 2) Aggiungi un nuovo oggetto:
  *      {
  *          id: 'nome-evento',
- *          month: 3, // mese (0-11)
+ *          month: 3, // mese (1-12)
  *          day: 1, // singolo giorno (opzionale se intervallo)
  *          startDay: 1, // inizio intervallo giorni (opzionale)
  *          endDay: 3, // fine intervallo giorni (opzionale)
@@ -48,14 +48,14 @@
  * Esempio rapido di un nuovo evento:
  * {
  *     id: 'halloween',
- *     month: 9,
+ *     month: 10,
  *     day: 31,
  *     className: 'halloween',
  *     iconPath: 'images/icons/favicon-halloween.ico'
  * }
  *
  * Importante:
- * - `month` parte da 0.
+ * - `month` va da 1 (gennaio) a 12 (dicembre).
  * - `className` deve essere usato anche nel CSS.
  * - Non serve cambiare il codice HTML delle pagine perché `translate.js`
  *   viene eseguito su tutte le pagine che lo importano.
@@ -63,6 +63,10 @@
 
 // Funzione per caricare e inizializzare il widget di Google Translate
 function loadTranslateWidget() {
+    if (document.body.classList.contains('maintenance-page')) {
+        return;
+    }
+
     if (document.getElementById('google_translate_element') || document.querySelector('script[src*="translate.google.com/translate_a/element.js"]')) {
         return;
     }
@@ -167,7 +171,7 @@ const holidays = [
     // Prossimo aggiornamento di Minecraft. Marketing per lo sfondo.
     {
         id: 'coming-update',
-        month: 9,
+        month: 11,
         startDay: 1,
         endDay: 31,
         className: 'coming-update',
@@ -177,27 +181,36 @@ const holidays = [
     // Christmas
     {
         id: 'christmas',
-        month: 11,
+        month: 12,
         startDay: 24,
         endDay: 26,
         className: 'christmas',
-        iconPath: 'images/icons/christmas/favicon.ico'
+        iconPath: 'images/icons/christmas/favicon-christmas.ico'
     },
     
     // April Fools'
     {
         id: 'april-fools',
-        month: 3,
+        month: 4,
         startDay: 1,
         endDay: 3,
         className: 'april-fools',
         iconPath: 'images/icons/april_fools/favicon.ico'
     },
+
+    // Halloween
+    {
+        id: 'halloween',
+        month: 10,
+        startDay: 30,
+        endDay: 31,
+        className: 'halloween'
+    },
     
     // Compleanno Voidblock
     {
         id: 'voidblock-birthday',
-        month: 10,
+        month: 11,
         startDay: 22,
         endDay: 24,
         className: 'voidblock-birthday',
@@ -207,7 +220,7 @@ const holidays = [
     // Compleanno di Minecraft
     {
         id: 'mc-birthday',
-        month: 4,
+        month: 5,
         startDay: 13,
         endDay: 17,
         className: 'mc-birthday',
@@ -218,22 +231,22 @@ const holidays = [
 // Lista degli eventi stagionali (priorità bassa, sovrascrivono il tema default).
 // Generata in modo dinamico per evitare duplicati e correggere i range di mesi con lunghezza diversa.
 const SEASONAL_MONTHS = [
-    { label: 'gennaio', month: 0 },
-    { label: 'febbraio', month: 1 },
-    { label: 'marzo', month: 2 },
-    { label: 'aprile', month: 3 },
-    { label: 'maggio', month: 4 },
-    { label: 'giugno', month: 5 },
-    { label: 'luglio', month: 6 },
-    { label: 'agosto', month: 7 },
-    { label: 'settembre', month: 8 },
-    { label: 'ottobre', month: 9 },
-    { label: 'novembre', month: 10 },
-    { label: 'dicembre', month: 11 }
+    { label: 'gennaio', month: 1 },
+    { label: 'febbraio', month: 2 },
+    { label: 'marzo', month: 3 },
+    { label: 'aprile', month: 4 },
+    { label: 'maggio', month: 5 },
+    { label: 'giugno', month: 6 },
+    { label: 'luglio', month: 7 },
+    { label: 'agosto', month: 8 },
+    { label: 'settembre', month: 9 },
+    { label: 'ottobre', month: 10 },
+    { label: 'novembre', month: 11 },
+    { label: 'dicembre', month: 12 }
 ];
 
 function getMonthLastDay(month, year) {
-    return new Date(year, month + 1, 0).getDate();
+    return new Date(year, month, 0).getDate();
 }
 
 const MAX_SEASON_DAY = 31;
@@ -241,7 +254,7 @@ const MAX_SEASON_DAY = 31;
 function createSeasonalEvents() {
     return SEASONAL_MONTHS.flatMap(({ label, month }) => {
         const lastDay = getMonthLastDay(month, new Date().getFullYear());
-        const firstRange = month === 0
+        const firstRange = month === 1
             ? { startDay: 5, endDay: 15 }
             : { startDay: 1, endDay: Math.min(15, lastDay, MAX_SEASON_DAY) };
 
@@ -271,7 +284,7 @@ const events = createSeasonalEvents();
 // Template (può essere usato per aggiungere altri eventi o festività)
 const template_dummy = { // NON USARE, SERVE SOLO COME SEPARATORE. aggiungere in const holidays/events
         id: 'template', // id univoco per identificare l'evento/festività
-        month: 3, // mese (0 = gennaio, 1 = febbraio, ..., 11 = dicembre)
+        month: 3, // mese (1 = gennaio, 2 = febbraio, ..., 12 = dicembre)
         day: 1, // giorno singolo (usa solo questo per eventi di un giorno)
         startDay: 24, // inizio intervallo giorni
         endDay: 26, // fine intervallo giorni
@@ -280,7 +293,7 @@ const template_dummy = { // NON USARE, SERVE SOLO COME SEPARATORE. aggiungere in
 };
 
 function isTodayInEventRange(event, today) {
-    const currentMonth = today.getMonth();
+    const currentMonth = today.getMonth() + 1;
     const currentDay = today.getDate();
 
     // Se ha un singolo giorno
@@ -302,8 +315,8 @@ function isTodayInEventRange(event, today) {
 function getTodayThemeEvent() {
 
     // TEST: forza data (commenta questa riga per disabilitare)
-    // Attenzione: in JavaScript i mesi partono da 0, quindi dicembre è 11.
-    // const today = new Date(2026, 0, 1); // anno, mese, giorno
+    // Per testare una data: Date usa i mesi JavaScript da 0 a 11.
+    // const today = new Date(2026, 0, 1); // anno, mese JavaScript (0 = gennaio), giorno
     const today = new Date(); // usa questa per produzione
     
     // Prima cerca nelle festività (priorità alta)
@@ -355,23 +368,19 @@ function createConfettiOverlay(className, colors, count, getDelay, getDuration) 
     return overlay;
 }
 
-// Avvia i coriandoli temporanei del Pesce d'Aprile.
+// Mantiene i coriandoli attivi durante il Pesce d'Aprile.
 function launchAprilFoolsConfetti() {
-    const overlay = createConfettiOverlay(
+    createConfettiOverlay(
         'april-fools-confetti',
         ['#ffeb3b', '#ff4081', '#40c4ff', '#76ff03', '#ffffff'],
-        18,
-        () => `${Math.random() * 0.6}s`,
-        () => `${2 + Math.random() * 1.5}s`
+        36,
+        () => `${-Math.random() * 5}s`,
+        () => `${3 + Math.random() * 3}s`
     );
-
-    // I coriandoli del Pesce d'Aprile svaniscono dopo la loro animazione.
-    window.setTimeout(() => {
-        overlay.style.transition = 'opacity 0.8s ease';
-        overlay.style.opacity = '0';
-        window.setTimeout(() => overlay.remove(), 800);
-    }, 6500);
 }
+
+// Sostituisci # con la destinazione scelta per il link del Lucky Block.
+const APRIL_FOOLS_LUCK_BLOCK_URL = '#';
 
 // Mantiene i coriandoli attivi durante il compleanno di Voidblock.
 function launchVoidblockBirthdayConfetti() {
@@ -382,6 +391,26 @@ function launchVoidblockBirthdayConfetti() {
         () => `${-Math.random() * 5}s`,
         () => `${3 + Math.random() * 3}s`
     );
+}
+
+// Mostra stalattiti prima di avviare la nevicata natalizia.
+function launchChristmasIcicles() {
+    const overlay = document.createElement('div');
+    overlay.className = 'christmas-icicles';
+
+    const icicleCount = 24;
+    for (let i = 0; i < icicleCount; i++) {
+        const icicle = document.createElement('span');
+        icicle.className = 'christmas-icicle';
+        icicle.style.left = `${(i / icicleCount) * 100 + Math.random() * (100 / icicleCount)}%`;
+        icicle.style.setProperty('--icicle-width', `${5 + Math.random() * 6}px`);
+        icicle.style.setProperty('--icicle-height', `${10 + Math.random() * 20}px`);
+        icicle.style.setProperty('--icicle-delay', `${Math.random() * 0.7}s`);
+        overlay.appendChild(icicle);
+    }
+
+    document.body.appendChild(overlay);
+    window.setTimeout(launchChristmasSnow, 2300);
 }
 
 // Crea un effetto neve esclusivo per il Natale.
@@ -418,7 +447,37 @@ function applySiteTheme() {
 
     // Aggiungi effetti speciali per eventi specifici.
     if (event.id === 'april-fools') {
+        const title = document.querySelector('header h1');
+        if (title) {
+            const luckBlock = document.createElement('a');
+            luckBlock.className = 'april-fools-luck-block';
+            luckBlock.href = APRIL_FOOLS_LUCK_BLOCK_URL;
+            luckBlock.setAttribute('aria-label', 'Lucky Block del Pesce d’Aprile');
+            title.insertAdjacentElement('afterend', luckBlock);
+        }
         launchAprilFoolsConfetti();
+    }
+    if (event.id === 'halloween') {
+        const title = document.querySelector('header h1');
+        if (title) {
+            const pumpkin = document.createElement('span');
+            pumpkin.className = 'halloween-pumpkin';
+            pumpkin.setAttribute('role', 'img');
+            pumpkin.setAttribute('aria-label', 'Zucca di Minecraft');
+            title.insertAdjacentElement('afterend', pumpkin);
+        }
+    }
+    if (event.id === 'mc-birthday') {
+        const title = document.querySelector('header h1');
+        if (title) {
+            const subtitle = document.createElement('a');
+            subtitle.className = 'mc-birthday-subtitle';
+            subtitle.href = 'https://www.minecraft.net/';
+            subtitle.target = '_blank';
+            subtitle.rel = 'noopener noreferrer';
+            subtitle.setAttribute('aria-label', 'Creeper');
+            title.insertAdjacentElement('afterend', subtitle);
+        }
     }
     if (event.id === 'voidblock-birthday') {
         const title = document.querySelector('header h1');
@@ -497,7 +556,26 @@ function applySiteTheme() {
         launchVoidblockBirthdayConfetti();
     }
     if (event.id === 'christmas') {
-        launchChristmasSnow();
+        const title = document.querySelector('header h1');
+        if (title) {
+            const titleContent = title.querySelector('a') || title;
+            const merry = document.createElement('span');
+            merry.className = 'christmas-title-red';
+            merry.textContent = 'Merry ';
+
+            const christmas = document.createElement('span');
+            christmas.className = 'christmas-title-green';
+            christmas.textContent = 'Christmas!';
+
+            titleContent.replaceChildren(merry, christmas);
+
+            const snowman = document.createElement('div');
+            snowman.className = 'christmas-snowman';
+            snowman.setAttribute('role', 'img');
+            snowman.setAttribute('aria-label', 'Pupazzo di neve');
+            title.insertAdjacentElement('afterend', snowman);
+        }
+        launchChristmasIcicles();
     }
 }
 
