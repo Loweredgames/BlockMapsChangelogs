@@ -3209,7 +3209,7 @@ footer {
 
     .documentation-nav {
         top: 0.75rem;
-        right: 14rem;
+        right: 0.75rem;
         width: 44px;
         height: 44px;
     }
@@ -3247,6 +3247,14 @@ footer {
     
     header {
         padding: 1rem;
+    }
+
+    header h1 {
+        max-width: 100%;
+        padding: 0 3.25rem;
+        font-size: clamp(1.55rem, 8vw, 2.5rem);
+        line-height: 1.15;
+        overflow-wrap: normal;
     }
 
     header h2 {
