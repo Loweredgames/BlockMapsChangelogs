@@ -74,9 +74,9 @@ function loadTranslateWidget() {
     // Crea e configura il container per il widget
     const googleDiv = document.createElement('div');
     googleDiv.id = 'google_translate_element';
-    googleDiv.style.position = document.body.classList.contains('index-page') ? 'absolute' : 'fixed';
-    googleDiv.style.top = '1rem';
-    googleDiv.style.right = '1rem';
+    googleDiv.style.position = 'absolute';'fixed';
+    googleDiv.style.top = '1.25rem';
+    googleDiv.style.right = '4.25rem';
     googleDiv.style.zIndex = '1000';
     
     // Definizione degli stili personalizzati per il widget
@@ -152,6 +152,61 @@ function loadTranslateWidget() {
         .goog-logo-link,
         .skiptranslate iframe {
             display: none !important;
+        }
+
+        .goog-te-gadget {
+            width: 44px !important;
+            height: 44px !important;
+            box-sizing: border-box !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            display: grid !important;
+            place-items: center !important;
+            border: 2px solid #454545 !important;
+            border-radius: 8px !important;
+            background-color: #2d2d2d !important;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.92 9H15.9a15.9 15.9 0 0 0-1.32-6.01A8.02 8.02 0 0 1 18.92 11zM12 4.02c1.12 1.25 1.91 3.53 2.16 6H9.84c.25-2.47 1.04-4.75 2.16-6zM5.08 13h3.02c.14 2.24.61 4.29 1.32 6.01A8.02 8.02 0 0 1 5.08 13zm3.02-2H5.08a8.02 8.02 0 0 1 4.34-6.01A15.9 15.9 0 0 0 8.1 11zm1.74 2h4.32c-.25 2.47-1.04 4.75-2.16 6-1.12-1.25-1.91-3.53-2.16-6zm4.58 4.01A15.9 15.9 0 0 0 15.9 13h3.02a8.02 8.02 0 0 1-4.58 4.01z'/%3E%3C/svg%3E") !important;
+            background-repeat: no-repeat !important;
+            background-position: center !important;
+            background-size: 26px 26px !important;
+            box-shadow: none !important;
+        }
+
+        .goog-te-gadget-simple {
+            width: 44px !important;
+            height: 44px !important;
+            position: relative !important;
+            display: block !important;
+        }
+
+        .goog-te-gadget-simple span,
+        .goog-te-gadget-simple img,
+        .goog-te-gadget > span,
+        .goog-te-gadget > img {
+            display: none !important;
+        }
+
+        .goog-te-combo {
+            position: absolute !important;
+            inset: 0 !important;
+            width: 44px !important;
+            height: 44px !important;
+            min-height: 44px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            opacity: 0 !important;
+            cursor: pointer !important;
+        }
+
+        @media (max-width: 768px) {
+            #google_translate_element {
+                top: 0.75rem !important;
+                right: 3.75rem !important;
+                width: 44px !important;
+                height: 44px !important;
+                margin: 0 !important;
+                box-sizing: border-box !important;
+            }
         }
     `;
     

@@ -2102,9 +2102,10 @@ nav a:hover {
 .documentation-nav {
     position: absolute;
     top: 1.25rem;
-    right: 14.5rem;
-    width: 48px;
-    height: 48px;
+    right: 1rem;
+    width: 44px;
+    height: 44px;
+    box-sizing: border-box;
     display: inline-grid;
     place-items: center;
     align-items: center;
