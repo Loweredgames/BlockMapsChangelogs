@@ -4,7 +4,7 @@
 
 // Qui puoi scegliere quale post in evidenzia mostrare in homepage.
 window.featuredPostConfig = {
-    file: 'Voidblock/7.3.0/je-26.1.2-26.3-7.3.3_stable.md',
+    file: 'Voidblock/7.3.0/je-26.1.2-26.4-7.3.3_stable.md',
     description: 'Scopri la nuova struttura misteriosa in giro nel mondo, festeggiamo il 6° compleanno della Voidblock tutti insieme, Adesso puoi anche fabbricare i blocchi erba nella nuova versione appena rilascita!!!'
 };
 
@@ -19,9 +19,17 @@ window.changelogList = [
 // Post Rilasciati
     
     {
-        title: 'JE-26.1.2>26.3-7.3.3-Voidblock:7.3.3',
+        title: 'JE-26.1.2>26.4.1-7.4.0-Voidblock:7.4.0 - Draft',
+        date: '???',
+        image: 'images/drafts/draft.png',
+        file: 'Voidblock/7.4.0/je-26.1.2-26.4.1-7.4.0_rc1.md',
+        tags: ['release-candidate','drafts'],
+        visible: true
+    },
+    {
+        title: 'JE-26.1.2>26.4-7.3.3-Voidblock:7.3.3',
         date: '22.11.2026',
-        image: 'images/posts/Voidblock/7.3.0/je-26.1.2-26.3-7.3.3_stable.png',
+        image: 'images/posts/Voidblock/7.3.0/je-26.1.2-26.4-7.3.3_stable.png',
         file: 'Voidblock/7.3.0/je-26.1.2-26.4-7.3.3_stable.md',
         tags: ['stable'],
         visible: true
