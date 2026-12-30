@@ -172,6 +172,14 @@ function loadTranslateWidget() {
             box-shadow: none !important;
         }
 
+        .goog-te-gadget:hover,
+        .goog-te-gadget:active,
+        .goog-te-gadget:focus-within {
+            color: #ffffff !important;
+            background-color: #174ea5 !important;
+            border-color: #4b8bf3 !important;
+        }
+
         .goog-te-gadget-simple {
             width: 44px !important;
             height: 44px !important;
