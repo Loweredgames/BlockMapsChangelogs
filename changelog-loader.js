@@ -19,6 +19,14 @@ window.changelogList = [
 // Post Rilasciati
     
     {
+        title: 'Aggiornamento del processo di sviluppo e il futuro degli aggiornamenti LTS - Draft',
+        date: '02.01.2027',
+        image: 'images/drafts/draft.png',
+        file: 'Website/aggiornamento-lts.md',
+        tags: ['website','drafts'],
+        visible: true
+    },
+    {
         title: 'JE-26.1.2>26.4.1-7.4.0-Voidblock:7.4.0 - Draft',
         date: '???',
         image: 'images/drafts/draft.png',
