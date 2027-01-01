@@ -669,7 +669,7 @@ function applySiteTheme() {
     if (event.id === 'new-year') {
         const title = document.querySelector('header h1');
         if (title) {
-            title.replaceChildren(document.createTextNode('Happy New Year'));
+            title.replaceChildren(document.createTextNode('Happy New Year!'));
         }
         launchNewYearConfetti();
     }
