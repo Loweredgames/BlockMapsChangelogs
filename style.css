@@ -111,10 +111,10 @@ body.new-year {
 
 body.new-year::before {
     background-color: rgba(24, 40, 77, 0.42);
-    background-image: url('images/background/holiday/seasons/gennaio/snow_taiga.png');
+    background-image: url('images/background/holiday/new-year/new_year.png');
     background-image: image-set(
-        url('images/background/holiday/seasons/gennaio/snow_taiga.webp') type('image/webp'),
-        url('images/background/holiday/seasons/gennaio/snow_taiga.png') type('image/png')
+        url('images/background/holiday/new-year/new_year.webp') type('image/webp'),
+        url('images/background/holiday/new-year/new_year.png') type('image/png')
     );
 }
 
