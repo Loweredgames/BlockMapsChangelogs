@@ -123,8 +123,18 @@ body.new-year header {
 }
 
 body.new-year header h1 {
-    color: var(--new-year-gold);
+    color: #c1dbff;
     text-shadow: 3px 3px 0 var(--new-year-blue);
+}
+
+body.new-year header .new-year-year {
+    margin: 0.35rem 0 0;
+    color: #ffc400;
+    font-size: clamp(1.25rem, 4vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-align: center;
+    text-shadow: 2px 2px 0 var(--new-year-blue);
 }
 
 body.new-year .hero,

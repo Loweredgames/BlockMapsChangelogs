@@ -670,6 +670,11 @@ function applySiteTheme() {
         const title = document.querySelector('header h1');
         if (title) {
             title.replaceChildren(document.createTextNode('Happy New Year!'));
+
+            const year = document.createElement('p');
+            year.className = 'new-year-year';
+            year.textContent = String(new Date().getFullYear());
+            title.insertAdjacentElement('afterend', year);
         }
         launchNewYearConfetti();
     }
