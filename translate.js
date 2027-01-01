@@ -241,6 +241,21 @@ const holidays = [
         iconPath: 'images/icons/coming-update/favicon.ico'
     },
 
+    // Capodanno: 31 dicembre e 1 gennaio.
+    {
+        id: 'new-year',
+        month: 12,
+        day: 31,
+        className: 'new-year'
+    },
+    {
+        id: 'new-year',
+        month: 1,
+        startDay: 1,
+        endDay: 2,
+        className: 'new-year'
+    },
+
     // Christmas
     {
         id: 'christmas',
@@ -456,6 +471,17 @@ function launchVoidblockBirthdayConfetti() {
     );
 }
 
+// Mantiene i coriandoli attivi durante il Capodanno.
+function launchNewYearConfetti() {
+    createConfettiOverlay(
+        'new-year-confetti',
+        ['#ffd76a', '#ffffff', '#40c4ff', '#ff4081', '#76ff03'],
+        36,
+        () => `${-Math.random() * 5}s`,
+        () => `${3 + Math.random() * 3}s`
+    );
+}
+
 // Mostra stalattiti prima di avviare la nevicata natalizia.
 function launchChristmasIcicles() {
     const overlay = document.createElement('div');
@@ -639,6 +665,13 @@ function applySiteTheme() {
             title.insertAdjacentElement('afterend', snowman);
         }
         launchChristmasIcicles();
+    }
+    if (event.id === 'new-year') {
+        const title = document.querySelector('header h1');
+        if (title) {
+            title.replaceChildren(document.createTextNode('Happy New Year'));
+        }
+        launchNewYearConfetti();
     }
 }
 

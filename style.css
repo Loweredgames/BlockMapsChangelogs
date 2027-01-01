@@ -103,6 +103,42 @@ body.coming-update::before {
     );
 }
 
+/* Capodanno: 31 dicembre - 1 gennaio */
+body.new-year {
+    --new-year-gold: #ffd76a;
+    --new-year-blue: #18284d;
+}
+
+body.new-year::before {
+    background-color: rgba(24, 40, 77, 0.42);
+    background-image: url('images/background/holiday/seasons/gennaio/snow_taiga.png');
+    background-image: image-set(
+        url('images/background/holiday/seasons/gennaio/snow_taiga.webp') type('image/webp'),
+        url('images/background/holiday/seasons/gennaio/snow_taiga.png') type('image/png')
+    );
+}
+
+body.new-year header {
+    border-color: var(--new-year-gold);
+}
+
+body.new-year header h1 {
+    color: var(--new-year-gold);
+    text-shadow: 3px 3px 0 var(--new-year-blue);
+}
+
+body.new-year .hero,
+body.new-year .changelog-list,
+body.new-year .sidebar {
+    border-color: rgba(255, 215, 106, 0.75);
+}
+
+body.new-year #scroll-arrow {
+    background: rgba(24, 40, 77, 0.9);
+    color: var(--new-year-gold);
+    border: 2px solid var(--new-year-gold);
+}
+
 /* MESI SEASONS (Background che cambiano in mese in mese per riflettere la stagione o il periodo) */
 
 /* Gennaio 1 (SEASONS MESI)*/
@@ -1505,7 +1541,8 @@ body.april-fools .footer-content {
 }
 
 body.april-fools .april-fools-confetti,
-body.voidblock-birthday .voidblock-birthday-confetti {
+body.voidblock-birthday .voidblock-birthday-confetti,
+body.new-year .new-year-confetti {
     pointer-events: none;
     position: fixed;
     inset: 0;
@@ -1514,7 +1551,8 @@ body.voidblock-birthday .voidblock-birthday-confetti {
 }
 
 body.april-fools .april-fools-confetti span,
-body.voidblock-birthday .voidblock-birthday-confetti span {
+body.voidblock-birthday .voidblock-birthday-confetti span,
+body.new-year .new-year-confetti span {
     position: absolute;
     width: 10px;
     height: 10px;
@@ -1522,7 +1560,8 @@ body.voidblock-birthday .voidblock-birthday-confetti span {
     opacity: 0.85;
 }
 
-body.april-fools .april-fools-confetti span {
+body.april-fools .april-fools-confetti span,
+body.new-year .new-year-confetti span {
     animation: confetti-fall 5s ease-in infinite;
 }
 
@@ -1731,7 +1770,8 @@ body.voidblock-birthday .voidblock-birthday-confetti span {
     }
 
     body.april-fools .april-fools-confetti,
-    body.voidblock-birthday .voidblock-birthday-confetti {
+    body.voidblock-birthday .voidblock-birthday-confetti,
+    body.new-year .new-year-confetti {
         display: none;
     }
 
