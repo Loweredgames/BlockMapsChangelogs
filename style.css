@@ -95,11 +95,11 @@ body::after {
 
 /* Prossimo aggiornamento di Minecraft. Marketing per lo sfondo. */
 body.coming-update::before {
-    background-color: #dfe20877;
-    background-image: url('images/posts/Voidblock/7.3.0/je-26.1.2-26.3-7.3.3_stable.png');
+    background-color: #1b5fb850;
+    background-image: url('images/posts/Voidblock/7.4.0/je-26.1.2-26.4.1-7.4.0.png');
     background-image: image-set(
-        url('images/posts/Voidblock/7.3.0/je-26.1.2-26.3-7.3.3_stable.webp') type('image/webp'),
-        url('images/posts/Voidblock/7.3.0/je-26.1.2-26.3-7.3.3_stable.png') type('image/png')
+        url('images/posts/Voidblock/7.4.0/je-26.1.2-26.4.1-7.4.0.webp') type('image/webp'),
+        url('images/posts/Voidblock/7.4.0/je-26.1.2-26.4.1-7.4.0.png') type('image/png')
     );
 }
 

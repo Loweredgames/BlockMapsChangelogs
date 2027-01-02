@@ -234,9 +234,9 @@ const holidays = [
     // Prossimo aggiornamento di Minecraft. Marketing per lo sfondo.
     {
         id: 'coming-update',
-        month: 11,
+        month: 1,
         startDay: 1,
-        endDay: 31,
+        endDay: 7,
         className: 'coming-update',
         iconPath: 'images/icons/coming-update/favicon.ico'
     },

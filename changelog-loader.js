@@ -4,8 +4,8 @@
 
 // Qui puoi scegliere quale post in evidenzia mostrare in homepage.
 window.featuredPostConfig = {
-    file: 'Voidblock/7.3.0/je-26.1.2-26.4-7.3.3_stable.md',
-    description: 'Scopri la nuova struttura misteriosa in giro nel mondo, festeggiamo il 6° compleanno della Voidblock tutti insieme, Adesso puoi anche fabbricare i blocchi erba nella nuova versione appena rilascita!!!'
+    file: 'Voidblock/7.4.0/je-26.1.2-26.4.1-7.4.0_rc1.md',
+    description: 'Brrrr che freddo, con il nuovo set di blocchi di neve, di ghiaccio e di calcite puoi costruire e farmare di nuovo, ma attento alla variante del nuovo zombie. E stato aggiunto anche un nuovo blocco misterioso e un nuovo foglio misterioso, tanti misteri. Scopri il nuovo aggiornamento invernale, disponibile adesso!!!'
 };
 
 // ===================================
@@ -20,7 +20,7 @@ window.changelogList = [
     
     {
         title: 'Aggiornamento del processo di sviluppo e il futuro degli aggiornamenti LTS della Voidblock',
-        date: '???',
+        date: '04.01.2027',
         image: 'images/posts/Website/lts_nuovo-processo.png',
         file: 'Website/aggiornamento-lts.md',
         tags: ['minecraft-news'],
@@ -29,7 +29,7 @@ window.changelogList = [
     {
         title: 'JE-26.1.2>26.4.1-7.4.0-Voidblock:7.4.0 - Draft',
         date: '???',
-        image: 'images/drafts/draft.png',
+        image: 'images/posts/Voidblock/7.4.0/je-26.1.2-26.4.1-7.4.0.png',
         file: 'Voidblock/7.4.0/je-26.1.2-26.4.1-7.4.0_rc1.md',
         tags: ['release-candidate','drafts'],
         visible: true
