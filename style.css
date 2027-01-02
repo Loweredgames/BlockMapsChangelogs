@@ -95,11 +95,11 @@ body::after {
 
 /* Prossimo aggiornamento di Minecraft. Marketing per lo sfondo. */
 body.coming-update::before {
-    background-color: #dfe20877;
-    background-image: url('images/posts/Voidblock/7.3.0/je-26.1.2-26.3-7.3.3_stable.png');
+    background-color: #1b5fb850;
+    background-image: url('images/posts/Voidblock/7.4.0/je-26.1.2-26.4.1-7.4.0.png');
     background-image: image-set(
-        url('images/posts/Voidblock/7.3.0/je-26.1.2-26.3-7.3.3_stable.webp') type('image/webp'),
-        url('images/posts/Voidblock/7.3.0/je-26.1.2-26.3-7.3.3_stable.png') type('image/png')
+        url('images/posts/Voidblock/7.4.0/je-26.1.2-26.4.1-7.4.0.webp') type('image/webp'),
+        url('images/posts/Voidblock/7.4.0/je-26.1.2-26.4.1-7.4.0.png') type('image/png')
     );
 }
 
@@ -111,10 +111,10 @@ body.new-year {
 
 body.new-year::before {
     background-color: rgba(24, 40, 77, 0.42);
-    background-image: url('images/background/holiday/seasons/gennaio/snow_taiga.png');
+    background-image: url('images/background/holiday/new-year/new_year.png');
     background-image: image-set(
-        url('images/background/holiday/seasons/gennaio/snow_taiga.webp') type('image/webp'),
-        url('images/background/holiday/seasons/gennaio/snow_taiga.png') type('image/png')
+        url('images/background/holiday/new-year/new_year.webp') type('image/webp'),
+        url('images/background/holiday/new-year/new_year.png') type('image/png')
     );
 }
 
@@ -123,8 +123,18 @@ body.new-year header {
 }
 
 body.new-year header h1 {
-    color: var(--new-year-gold);
+    color: #c1dbff;
     text-shadow: 3px 3px 0 var(--new-year-blue);
+}
+
+body.new-year header .new-year-year {
+    margin: 0.35rem 0 0;
+    color: #ffc400;
+    font-size: clamp(1.25rem, 4vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-align: center;
+    text-shadow: 2px 2px 0 var(--new-year-blue);
 }
 
 body.new-year .hero,
@@ -2406,6 +2416,75 @@ main {
     color: inherit;
     font-size: inherit;
     line-height: inherit;
+}
+
+.markdown-code-block {
+    position: relative;
+    padding-top: 3.4rem;
+}
+
+.markdown-code-copy {
+    position: absolute;
+    top: 0.65rem;
+    right: 0.65rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.55rem;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    background: #2d2d2d;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 0.78rem;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s, visibility 0.2s, background-color 0.2s, transform 0.2s;
+}
+
+.markdown-code-copy svg {
+    width: 1.35rem;
+    height: 1.35rem;
+    fill: currentColor;
+}
+
+.markdown-code-block:hover .markdown-code-copy,
+.markdown-code-copy:focus-visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    background: #3d3d3d;
+}
+
+.markdown-code-copy:focus-visible {
+    outline: 2px solid #4a9eff;
+    outline-offset: 2px;
+}
+
+.markdown-code-copy:active {
+    transform: translateY(1px);
+}
+
+.markdown-code-copy.copied {
+    color: #c4f28f;
+}
+
+.markdown-code-copy.copy-error {
+    color: #ff9e9e;
+}
+
+@media (hover: none), (pointer: coarse) {
+    .markdown-code-copy {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        background: #3d3d3d;
+    }
 }
 
 /* Gestione responsive dei video */

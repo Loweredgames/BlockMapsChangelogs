@@ -234,9 +234,9 @@ const holidays = [
     // Prossimo aggiornamento di Minecraft. Marketing per lo sfondo.
     {
         id: 'coming-update',
-        month: 11,
+        month: 1,
         startDay: 1,
-        endDay: 31,
+        endDay: 7,
         className: 'coming-update',
         iconPath: 'images/icons/coming-update/favicon.ico'
     },
@@ -669,7 +669,12 @@ function applySiteTheme() {
     if (event.id === 'new-year') {
         const title = document.querySelector('header h1');
         if (title) {
-            title.replaceChildren(document.createTextNode('Happy New Year'));
+            title.replaceChildren(document.createTextNode('Happy New Year!'));
+
+            const year = document.createElement('p');
+            year.className = 'new-year-year';
+            year.textContent = String(new Date().getFullYear());
+            title.insertAdjacentElement('afterend', year);
         }
         launchNewYearConfetti();
     }
