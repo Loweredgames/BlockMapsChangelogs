@@ -19,11 +19,11 @@ window.changelogList = [
 // Post Rilasciati
     
     {
-        title: 'Aggiornamento del processo di sviluppo e il futuro degli aggiornamenti LTS - Draft',
-        date: '02.01.2027',
-        image: 'images/drafts/draft.png',
+        title: 'Aggiornamento del processo di sviluppo e il futuro degli aggiornamenti LTS della Voidblock',
+        date: '???',
+        image: 'images/posts/Website/lts_nuovo-processo.png',
         file: 'Website/aggiornamento-lts.md',
-        tags: ['website','drafts'],
+        tags: ['minecraft-news'],
         visible: true
     },
     {
